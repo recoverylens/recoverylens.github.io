@@ -6,53 +6,27 @@
   <title>RecoveryLens · Daily Stress &amp; Recovery Study</title>
   <meta name="description" content="Study app for the Daily Stress and Recovery pilot.">
   <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#1d5fd1">
-  <!-- Forward to the study app. It runs at its own address so sign-in, notifications and
-       "Add to Home Screen" work (browsers block these inside an iframe from another site). -->
-  <meta http-equiv="refresh" content="2; url=https://129-146-47-206.sslip.io/">
   <style>
-    :root { color-scheme: light dark; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #0c1a33;
-      background: radial-gradient(1200px 700px at 20% 15%, #3b82f6 0%, transparent 60%),
-                  radial-gradient(900px 600px at 85% 70%, #6d5dfc 0%, transparent 60%),
-                  linear-gradient(180deg, #0a1a4a, #1d4fbf 55%, #0d1f55); }
-    .card { width: 100%; max-width: 360px; padding: 28px 24px 22px; border-radius: 22px; text-align: center;
-      background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, .6); box-shadow: 0 24px 60px rgba(5, 15, 45, .35); }
-    .logo { width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 14px; display: grid; place-items: center;
-      background: linear-gradient(135deg, #1d5fd1, #4f46e5); box-shadow: 0 6px 16px rgba(29, 95, 209, .4); }
-    .logo svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-    .kicker { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #1d5fd1; }
-    h1 { font-size: 1.3rem; margin: 4px 0 6px; letter-spacing: -.02em; }
-    p { margin: 0 0 18px; font-size: .88rem; color: #53627c; line-height: 1.5; }
-    a.btn { display: block; padding: 13px 16px; border-radius: 12px; text-decoration: none; font-weight: 600; color: #fff;
-      background: linear-gradient(135deg, #1d5fd1, #4f46e5); box-shadow: 0 8px 20px rgba(29, 95, 209, .35); }
-    a.btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
-    .small { margin: 14px 0 0; font-size: .72rem; color: #6b7a93; }
-    @media (prefers-color-scheme: dark) {
-      body { color: #e8eefa; }
-      .card { background: rgba(8, 12, 22, .72); border-color: rgba(255, 255, 255, .1); }
-      p, .small { color: #9babc8; } .kicker { color: #8dbcff; }
-    }
+    html, body { margin: 0; height: 100%; background: #0a1a4a; overflow: hidden; }
+    iframe { display: block; width: 100%; height: 100vh; height: 100dvh; border: 0; }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13h4l2-5 3 10 2.5-7 1.5 2h5"/></svg></div>
-    <div class="kicker">ASU pilot study</div>
-    <h1>Daily Stress &amp; Recovery</h1>
-    <p>Opening the study app…</p>
-    <a class="btn" id="go" href="https://129-146-47-206.sslip.io/">Open the study app</a>
-    <p class="small">For research use only.</p>
-  </main>
+  <!-- The study app, shown full-page so visitors stay on recoverylens.github.io.
+       `allow` passes browser features through to the app. A feature listed here is only
+       made available: the app still has to ask, and the browser still asks the person.
+       Motion sensors (accelerometer/gyroscope) and Bluetooth are delegated for possible future
+       use. Notifications/Web Push cannot be delegated to an iframe by any browser. -->
+  <iframe id="app" title="Daily Stress &amp; Recovery study app"
+          src="https://129-146-47-206.sslip.io/login"
+          referrerpolicy="no-referrer"
+          allow="accelerometer; gyroscope; magnetometer; bluetooth; screen-wake-lock; fullscreen; clipboard-write; web-share"></iframe>
   <script>
-    // recoverylens.github.io/#/invite/abc forwards to …/invite/abc
+    // recoverylens.github.io/#/invite/abc opens that page of the app inside the frame.
     var h = location.hash.slice(1);
-    var target = 'https://129-146-47-206.sslip.io' + (h.charAt(0) === '/' ? h : '/');
-    document.getElementById('go').href = target;
-    setTimeout(function () { location.replace(target); }, 600);
+    if (h.charAt(0) === '/') document.getElementById('app').src = 'https://129-146-47-206.sslip.io' + h;
   </script>
 </body>
 </html>
