@@ -206,13 +206,13 @@
           <h2>Good to know</h2>
         </div>
         <div class="faq">
-          <details><summary>Who can take part?</summary><p>ASU students. The short screener checks the remaining requirements, and the study team confirms with you before you start.</p></details>
-          <details><summary>Do I need my own wearable?</summary><p>No. The study lends you a CIRQA band and charger at no cost. You return them at the end. You need a smartphone (iPhone or Android).</p></details>
-          <details><summary>How much time does it take?</summary><p>Setup is about 30–45 minutes in total (consent, starting survey and device setup). After that, a few minutes spread across each day: four short check-ins, any stress logs you choose to make, and a daily sync.</p></details>
-          <details><summary>Will I be paid?</summary><p>Yes, you’ll be compensated for your time. The exact amount and how it’s paid are explained in the consent form before you agree to anything.</p></details>
-          <details><summary>What if I miss a check-in?</summary><p>That’s fine. Nobody answers every one. Just answer the ones you can, and the next check-in will come later in the day.</p></details>
-          <details><summary>Can the study app see my health data?</summary><p>No. Band readings go only through Labfront Companion when you sync. The study app shows your check-ins and to-dos and can’t read your band.</p></details>
-          <details><summary>Can I stop part-way?</summary><p>Yes, at any time and without giving a reason. Just let the study team know and arrange to return the band.</p></details>
+          <details><summary>Who can take part?<span class="faq-ico" aria-hidden="true"></span></summary><p>ASU students. The short screener checks the remaining requirements, and the study team confirms with you before you start.</p></details>
+          <details><summary>Do I need my own wearable?<span class="faq-ico" aria-hidden="true"></span></summary><p>No. The study lends you a CIRQA band and charger at no cost. You return them at the end. You need a smartphone (iPhone or Android).</p></details>
+          <details><summary>How much time does it take?<span class="faq-ico" aria-hidden="true"></span></summary><p>Setup is about 30–45 minutes in total (consent, starting survey and device setup). After that, a few minutes spread across each day: four short check-ins, any stress logs you choose to make, and a daily sync.</p></details>
+          <details><summary>Will I be paid?<span class="faq-ico" aria-hidden="true"></span></summary><p>Yes, you’ll be compensated for your time. The exact amount and how it’s paid are explained in the consent form before you agree to anything.</p></details>
+          <details><summary>What if I miss a check-in?<span class="faq-ico" aria-hidden="true"></span></summary><p>That’s fine. Nobody answers every one. Just answer the ones you can, and the next check-in will come later in the day.</p></details>
+          <details><summary>Can the study app see my health data?<span class="faq-ico" aria-hidden="true"></span></summary><p>No. Band readings go only through Labfront Companion when you sync. The study app shows your check-ins and to-dos and can’t read your band.</p></details>
+          <details><summary>Can I stop part-way?<span class="faq-ico" aria-hidden="true"></span></summary><p>Yes, at any time and without giving a reason. Just let the study team know and arrange to return the band.</p></details>
         </div>
       </div>
     </section>
@@ -262,6 +262,32 @@
         });
       });
       if (/android/i.test(navigator.userAgent)) select(tabs[1]); else select(tabs[0]);
+    })();
+
+    // Questions: answers slide open and closed smoothly.
+    (function () {
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var ease = 'cubic-bezier(.22,.61,.36,1)';
+      [].forEach.call(document.querySelectorAll('.faq details'), function (d) {
+        var s = d.querySelector('summary'), p = d.querySelector('p'), anim = null;
+        if (d.open) d.classList.add('is-open');
+        s.addEventListener('click', function (e) {
+          e.preventDefault();
+          var opening = !d.classList.contains('is-open');
+          d.classList.toggle('is-open', opening);
+          if (still || !d.animate) { d.open = opening; return; }
+          var from = d.offsetHeight;
+          if (anim) anim.cancel();
+          d.open = opening;
+          var full = d.offsetHeight;
+          d.open = false;
+          var shut = d.offsetHeight;
+          d.open = true;
+          anim = d.animate({ height: [from + 'px', (opening ? full : shut) + 'px'] }, { duration: opening ? 520 : 420, easing: ease });
+          if (opening && p) p.animate({ opacity: [0, 1], transform: ['translateY(-6px)', 'none'] }, { duration: 520, easing: ease });
+          anim.onfinish = function () { anim = null; d.open = opening; };
+        });
+      });
     })();
   </script>
 </body>
