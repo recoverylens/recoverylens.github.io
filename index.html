@@ -3,30 +3,264 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>RecoveryLens · Daily Stress &amp; Recovery Study</title>
-  <meta name="description" content="Study app for the Daily Stress and Recovery pilot.">
+  <title>Daily Stress &amp; Recovery Study · RecoveryLens</title>
+  <meta name="description" content="A 14-day research study with ASU students on how the body recovers from everyday stress. Wear a light band, answer short check-ins on your phone.">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#1d5fd1">
-  <style>
-    html, body { margin: 0; height: 100%; background: #0a1a4a; overflow: hidden; }
-    iframe { display: block; width: 100%; height: 100vh; height: 100dvh; border: 0; }
-  </style>
+  <meta name="theme-color" content="#0a1a4a">
+  <link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/config.js" defer></script>
 </head>
 <body>
-  <!-- The study app, shown full-page so visitors stay on recoverylens.github.io.
-       `allow` passes browser features through to the app. A feature listed here is only
-       made available: the app still has to ask, and the browser still asks the person.
-       Motion sensors (accelerometer/gyroscope) and Bluetooth are delegated for possible future
-       use. Notifications/Web Push cannot be delegated to an iframe by any browser. -->
-  <iframe id="app" title="Daily Stress &amp; Recovery study app"
-          src="https://129-146-47-206.sslip.io/login"
-          referrerpolicy="no-referrer"
-          allow="accelerometer; gyroscope; magnetometer; bluetooth; screen-wake-lock; fullscreen; clipboard-write; web-share"></iframe>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Remove this notice once the IRB has approved these recruitment materials and enrollment opens. -->
+  <div class="notice" role="note"><strong>Preview.</strong> This study is not enrolling yet. The wording on this page is a draft awaiting ASU IRB approval.</div>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13h4l2-5 3 10 2.5-7 1.5 2h5"/></svg></span>RecoveryLens</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#setup">Get the app</a>
+        <a href="#faq">Questions</a>
+        <a class="btn primary" data-app="/screener" href="#join">Check if you can join</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <div class="hero">
+      <picture>
+        <source type="image/webp" srcset="assets/img/meditate-900.webp 900w, assets/img/meditate-1600.webp 1600w" sizes="100vw">
+        <img src="assets/img/meditate-1200.jpg" alt="A woman meditates on a cushion in a sunlit studio, wearing a slim black band on her wrist." fetchpriority="high">
+      </picture>
+      <div class="wrap">
+        <span class="kicker">ASU research study · 14 days</span>
+        <h1>See how you bounce back from everyday stress.</h1>
+        <p>Wear a light wristband, answer a few quick check-ins on your phone, and help researchers learn how students recover from the stressful moments of daily life.</p>
+        <div class="actions">
+          <a class="btn primary" data-app="/screener" href="#join">Check if you can join</a>
+          <a class="btn ghost" href="#how">How it works</a>
+        </div>
+        <ul class="facts" aria-label="Study at a glance">
+          <li>14 days</li><li>4 short check-ins a day</li><li>Band provided</li><li>Compensated</li><li>Voluntary</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Why -->
+    <section class="alt center">
+      <div class="wrap">
+        <span class="kicker">Why this study</span>
+        <h2>Stress is part of student life.<br class="hide-sm"> Recovery is the part we know least about.</h2>
+        <p class="lead">Deadlines, exams, money, people. Everyone gets stressed. What’s less understood is what happens next: how quickly your body and mood settle again, and what helps. Your 14 days of real life can help answer that.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg></div>
+            <h3>Your body’s side of the story</h3>
+            <p>A wristband quietly records signals such as heart activity, movement and sleep while you go about your day.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></div>
+            <h3>Your side of the story</h3>
+            <p>Short check-ins on your phone ask how you’re feeling right now. Most take about a minute.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.6-9.5 9-9.5 9z"/></svg></div>
+            <h3>Together, a clearer picture</h3>
+            <p>Putting both side by side helps researchers understand recovery, and may one day help design better support for students.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how">
+      <div class="wrap split">
+        <div class="photo">
+          <picture>
+            <source type="image/webp" srcset="assets/img/band-phone-900.webp 900w, assets/img/band-phone-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 560px">
+            <img src="assets/img/band-phone-1200.jpg" alt="Close-up of a wristband, with an illustration of its readings flowing to a check-in question on a phone." loading="lazy">
+          </picture>
+        </div>
+        <div>
+          <span class="kicker">How it works</span>
+          <h2>Four simple steps</h2>
+          <ol class="steps">
+            <li><strong>Answer a short screener</strong><span>A few questions check whether the study is a good fit. The study team then gets in touch with you.</span></li>
+            <li><strong>Read and sign the consent form</strong><span>Takes about 10 minutes. It explains everything, including compensation, and you can ask questions first. Then a 15–20 minute starting survey.</span></li>
+            <li><strong>Set up your band and phone</strong><span>We lend you a CIRQA band at no cost. You install the study app and the Labfront Companion app. Staff help you check that it works.</span></li>
+            <li><strong>Live your normal life for 14 days</strong><span>Wear the band, answer check-ins when they pop up, and sync once a day. Then fill in a short wrap-up and return the band.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- A day in the study -->
+    <section class="warm">
+      <div class="wrap split reverse">
+        <div class="photo">
+          <picture>
+            <source type="image/webp" srcset="assets/img/run-900.webp 900w, assets/img/run-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 560px">
+            <img src="assets/img/run-1200.jpg" alt="Three friends laughing as they jog along a leafy trail, each wearing a wristband." loading="lazy">
+          </picture>
+        </div>
+        <div>
+          <span class="kicker">A day in the study</span>
+          <h2>Fits around your day, not the other way round</h2>
+          <p class="lead">Keep doing what you normally do: classes, work, the gym, time with friends. The study works in the background.</p>
+          <ul class="day">
+            <li><b>All day</b><span>Wear the band, during sleep too if you’re comfortable.</span></li>
+            <li><b>4× a day</b><span>A notification invites you to a short check-in at a random time between your wake-up and bedtime.</span></li>
+            <li><b>When stress hits</b><span>Tap <span class="kbd">Log Stress Event</span> in the app. About 25 minutes later, one short follow-up asks how you’re doing.</span></li>
+            <li><b>Once a day</b><span>Open Labfront Companion so your band syncs.</span></li>
+            <li><b>Days 7 &amp; 14</b><span>A brief diary about your week.</span></li>
+          </ul>
+          <div class="quote"><strong>Optional mindfulness.</strong> If you like, you can keep your own practice or try the free Healthy Minds Program app during the study. It’s entirely up to you and never affects your compensation.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Setup on phone -->
+    <section id="setup" class="alt">
+      <div class="wrap">
+        <span class="kicker">For participants</span>
+        <h2>Get the study app on your phone</h2>
+        <p class="lead">After you’ve been accepted, the study team sends you a <strong>personal invite link</strong>. Follow these steps on your phone. It takes about 5 minutes.</p>
+
+        <div class="tabs" role="tablist" aria-label="Choose your phone">
+          <button role="tab" id="tab-ios" aria-controls="pane-ios" aria-selected="true">iPhone</button>
+          <button role="tab" id="tab-android" aria-controls="pane-android" aria-selected="false">Android</button>
+        </div>
+
+        <div class="setup-grid">
+          <div>
+            <ol class="setup-steps" id="pane-ios" role="tabpanel" aria-labelledby="tab-ios">
+              <li><h3>Open your invite link in Safari</h3><p>Tap the link from the study team. If it opens in another app, choose <span class="kbd">Open in Safari</span>.</p></li>
+              <li><h3>Create your sign-in</h3><p>Choose a password for the study app. Use the email address the team invited.</p></li>
+              <li><h3>Add the app to your Home Screen</h3><p>Tap <span class="kbd">Share</span> (the square with an arrow), then <span class="kbd">Add to Home Screen</span> → <span class="kbd">Add</span>. iPhones only deliver study reminders to apps added this way (iOS 16.4 or later).</p></li>
+              <li><h3>Open it from the new icon and turn on reminders</h3><p>Open <strong>Stress Study</strong> from your Home Screen, tap <span class="kbd">Turn on notifications</span>, then <span class="kbd">Allow</span>.</p></li>
+              <li><h3>Connect your band</h3><p>Install <strong>Labfront Companion</strong> from the App Store, join with the code from the study team, connect your CIRQA band and allow the permissions it asks for (Bluetooth and the listed data types).</p></li>
+              <li><h3>You’re ready</h3><p>Keep Bluetooth on and sync in Labfront Companion once a day. Your to-do list is always on the study app’s Home screen.</p></li>
+            </ol>
+            <ol class="setup-steps" id="pane-android" role="tabpanel" aria-labelledby="tab-android" hidden>
+              <li><h3>Open your invite link in Chrome</h3><p>Tap the link from the study team. If it opens in another app, choose <span class="kbd">Open in Chrome</span>.</p></li>
+              <li><h3>Create your sign-in</h3><p>Choose a password for the study app. Use the email address the team invited.</p></li>
+              <li><h3>Install the app</h3><p>Tap the <span class="kbd">⋮</span> menu, then <span class="kbd">Install app</span> or <span class="kbd">Add to Home screen</span>.</p></li>
+              <li><h3>Turn on reminders</h3><p>Open the study app, tap <span class="kbd">Turn on notifications</span>, then <span class="kbd">Allow</span>.</p></li>
+              <li><h3>Connect your band</h3><p>Install <strong>Labfront Companion</strong> from Google Play, join with the code from the study team, connect your CIRQA band and allow the permissions it asks for (Bluetooth, Nearby devices and the listed data types).</p></li>
+              <li><h3>You’re ready</h3><p>Keep Bluetooth on and sync in Labfront Companion once a day. Your to-do list is always on the study app’s Home screen.</p></li>
+            </ol>
+          </div>
+
+          <aside class="perm" aria-labelledby="perm-title">
+            <h3 id="perm-title">Permissions, and why we ask</h3>
+            <ul>
+              <li><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span><b>Notifications</b>So check-ins reach you at the right moment. Without them, due check-ins still show inside the app.</span></li>
+              <li><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></span><span><b>Bluetooth</b>Lets Labfront Companion collect readings from your band.</span></li>
+              <li><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg></span><span><b>Band data in Labfront</b>Only the data types described in your consent form.</span></li>
+            </ul>
+            <small>No location, camera, microphone or contacts. You can switch any permission off at any time in your phone’s settings.</small>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section>
+      <div class="wrap">
+        <div class="center">
+          <span class="kicker">Your privacy &amp; your choice</span>
+          <h2>You’re in control</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+            <h3>Your name stays apart from your answers</h3>
+            <p>Contact details are kept separately from study data, which is stored under a code.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></div>
+            <h3>Skip anything</h3>
+            <p>Every survey has a “prefer not to answer” option, and missing a check-in is okay.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+            <h3>Stop whenever you like</h3>
+            <p>Taking part is voluntary and has no effect on your grades or your access to ASU services.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="alt">
+      <div class="wrap">
+        <div class="center">
+          <span class="kicker">Questions</span>
+          <h2>Good to know</h2>
+        </div>
+        <div class="faq">
+          <details><summary>Who can take part?</summary><p>ASU students. The short screener checks the remaining requirements, and the study team confirms with you before you start.</p></details>
+          <details><summary>Do I need my own wearable?</summary><p>No. The study lends you a CIRQA band and charger at no cost. You return them at the end. You need a smartphone (iPhone or Android).</p></details>
+          <details><summary>How much time does it take?</summary><p>Setup is about 30–45 minutes in total (consent, starting survey and device setup). After that, a few minutes spread across each day: four short check-ins, any stress logs you choose to make, and a daily sync.</p></details>
+          <details><summary>Will I be paid?</summary><p>Yes, you’ll be compensated for your time. The exact amount and how it’s paid are explained in the consent form before you agree to anything.</p></details>
+          <details><summary>What if I miss a check-in?</summary><p>That’s fine. Nobody answers every one. Just answer the ones you can, and the next check-in will come later in the day.</p></details>
+          <details><summary>Can the study app see my health data?</summary><p>No. Band readings go only through Labfront Companion when you sync. The study app shows your check-ins and to-dos and can’t read your band.</p></details>
+          <details><summary>Can I stop part-way?</summary><p>Yes, at any time and without giving a reason. Just let the study team know and arrange to return the band.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="join">
+      <div class="wrap">
+        <div class="cta">
+          <span class="kicker" style="color:#a9c8ff">Ready when you are</span>
+          <h2>Help us understand how students recover</h2>
+          <p>Fourteen days of your normal life, a light band and a few taps a day. Start with a short eligibility screener. It doesn’t commit you to anything.</p>
+          <div class="actions">
+            <a class="btn light" data-app="/screener" href="#join">Check if you can join</a>
+            <a class="btn ghost" href="#setup">Already invited? Set up your phone</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Daily Stress &amp; Recovery in ASU Students · research study. Photos are illustrative.</span>
+      <span><a href="researcher/">Researcher sign-in</a></span>
+    </div>
+  </footer>
+
   <script>
-    // recoverylens.github.io/#/invite/abc opens that page of the app inside the frame.
-    var h = location.hash.slice(1);
-    if (h.charAt(0) === '/') document.getElementById('app').src = 'https://129-146-47-206.sslip.io' + h;
+    // iPhone / Android setup tabs; open the one matching this phone.
+    (function () {
+      var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+      function select(t) {
+        tabs.forEach(function (x) {
+          var on = x === t;
+          x.setAttribute('aria-selected', on);
+          x.tabIndex = on ? 0 : -1;
+          document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+        });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { select(t); });
+        t.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+            select(n); n.focus();
+          }
+        });
+      });
+      if (/android/i.test(navigator.userAgent)) select(tabs[1]); else select(tabs[0]);
+    })();
   </script>
 </body>
 </html>
