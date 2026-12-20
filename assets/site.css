@@ -28,7 +28,7 @@ p { margin: 0 0 1em; }
 :focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; border-radius: 6px; }
 
 /* Buttons */
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: .95rem; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; transition: transform .15s ease, box-shadow .15s ease; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: .95rem; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; transition: transform .6s cubic-bezier(.22,.61,.36,1), box-shadow .7s cubic-bezier(.22,.61,.36,1), filter .7s cubic-bezier(.22,.61,.36,1), background-color .7s ease; }
 .btn:hover { transform: translateY(-1px); }
 .btn.primary { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 10px 24px rgba(29, 95, 209, .35); }
 .btn.ghost { color: #fff; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .4); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
@@ -37,7 +37,7 @@ p { margin: 0 0 1em; }
 /* Glow on hover / keyboard focus. Text colour is pinned so link hover styles can't recolour it. */
 .btn.primary:hover, .btn.primary:focus-visible, .nav a.btn.primary:hover {
   color: #fff;
-  background: linear-gradient(135deg, #2f74ee, #6258ff);
+  filter: brightness(1.16) saturate(1.06);
   box-shadow: 0 0 0 4px rgba(96, 141, 255, .22), 0 0 22px rgba(79, 110, 255, .65), 0 12px 32px rgba(29, 95, 209, .45);
 }
 .btn.light:hover, .btn.light:focus-visible {
