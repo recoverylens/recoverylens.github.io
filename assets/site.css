@@ -34,6 +34,22 @@ p { margin: 0 0 1em; }
 .btn.ghost { color: #fff; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .4); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .btn.light { color: var(--accent); background: #fff; }
 
+/* Glow on hover / keyboard focus. Text colour is pinned so link hover styles can't recolour it. */
+.btn.primary:hover, .btn.primary:focus-visible, .nav a.btn.primary:hover {
+  color: #fff;
+  background: linear-gradient(135deg, #2f74ee, #6258ff);
+  box-shadow: 0 0 0 4px rgba(96, 141, 255, .22), 0 0 22px rgba(79, 110, 255, .65), 0 12px 32px rgba(29, 95, 209, .45);
+}
+.btn.light:hover, .btn.light:focus-visible {
+  color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .25), 0 0 26px rgba(170, 200, 255, .85);
+}
+.btn.ghost:hover, .btn.ghost:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, .22);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .12), 0 0 20px rgba(170, 200, 255, .45);
+}
+
 /* Preview notice */
 .notice { background: #0a1a4a; color: #dbe6ff; font-size: .8rem; text-align: center; padding: 7px 16px; }
 .notice strong { color: #fff; }
