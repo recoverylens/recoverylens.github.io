@@ -177,3 +177,31 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
 footer a { color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+
+/* Contact */
+.contact-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+.contact-intro .small { font-size: .88rem; color: var(--muted); }
+.contact-form { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); display: grid; gap: 16px; }
+.contact-form label { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; color: var(--ink); }
+.contact-form input, .contact-form textarea { font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; box-sizing: border-box;
+  transition: border-color .3s ease, box-shadow .3s ease; }
+.contact-form textarea { resize: vertical; min-height: 130px; }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.contact-form fieldset { border: 0; margin: 0; padding: 0; }
+.contact-form legend { font-weight: 600; font-size: .9rem; margin-bottom: 8px; padding: 0; }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.topic { position: relative; display: inline-flex !important; cursor: pointer; }
+.topic input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.topic span { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 600; font-size: .86rem; color: var(--ink-2); transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+.topic:hover span { border-color: var(--accent); color: var(--accent); }
+.topic input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+.topic input:focus-visible + span { box-shadow: 0 0 0 4px var(--accent-soft); }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cf-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.cf-foot .btn[disabled] { opacity: .7; cursor: wait; }
+.cf-status { margin: 0; font-size: .92rem; font-weight: 600; }
+.cf-status.good { color: #137a3f; }
+.cf-status.bad { color: #b42318; }
+@media (max-width: 860px) { .contact-wrap { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 560px) { .cf-row { grid-template-columns: 1fr; } .contact-form { padding: 20px; } }
