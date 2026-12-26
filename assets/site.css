@@ -73,6 +73,11 @@ p { margin: 0 0 1em; }
 /* Hero */
 .hero { position: relative; min-height: min(86vh, 760px); display: flex; align-items: center; color: #fff; overflow: hidden; }
 .hero picture, .hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 28% 50%; }
+/* Wider than a phone: zoom in a little and keep the person about 3/4 of the way across. The photo is 2048×768 and
+   fills the banner height (min(86vh, 760px)), so she sits 1.32 × that height from its left edge; never past 0, so no gap. */
+@media (min-width: 761px) {
+  .hero picture img { transform: scale(1.2); transform-origin: 0 45%; object-position: min(0px, calc(61.6vw - 1.32 * min(86vh, 760px))) 50%; }
+}
 .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 18, 52, .86) 0%, rgba(8, 18, 52, .62) 38%, rgba(8, 18, 52, .12) 70%), linear-gradient(0deg, rgba(8, 18, 52, .45), transparent 40%); }
 .hero .wrap { position: relative; z-index: 1; padding: 80px 0; }
 .hero .kicker { color: #a9c8ff; }
