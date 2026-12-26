@@ -37,8 +37,9 @@
     <!-- Hero -->
     <div class="hero">
       <picture>
-        <source type="image/webp" srcset="assets/img/meditate-900.webp 900w, assets/img/meditate-1600.webp 1600w" sizes="100vw">
-        <img src="assets/img/meditate-1200.jpg" alt="A woman meditates on a cushion in a sunlit studio, wearing a slim black band on her wrist." fetchpriority="high">
+        <!-- a wide photo cropped to fill the banner, so it is shown wider than the screen: the sizes give the drawn width -->
+        <source type="image/webp" srcset="assets/img/meditate-1200.webp 1200w, assets/img/meditate-2048.webp 2048w" sizes="(max-width: 900px) 2080px, max(100vw, 2030px)">
+        <img src="assets/img/meditate-2048.jpg" alt="A woman meditates on a cushion in a large, sunlit wooden hall, wearing a slim black band on her wrist." fetchpriority="high">
       </picture>
       <div class="wrap">
         <span class="kicker">ASU research study · 14 days</span>
